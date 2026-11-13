@@ -129,6 +129,8 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
 .check { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; font-weight: 600; }
 .check input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); flex: none; }
 .field textarea.short { min-height: 64px; }
+.top-actions { display: flex; gap: 8px; flex: none; }
+#sscrim { z-index: 22; }
 .day-tag { align-self: flex-start; font-size: 0.78rem; font-weight: 700; color: var(--accent-fg); background: var(--accent); border-radius: 99px; padding: 2px 12px; margin-bottom: -6px; position: relative; z-index: 1; }
 .chip.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
 
@@ -175,7 +177,10 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
       <h1>Sổ việc cưới</h1>
       <p class="sub">Ghi lịch chụp, tiền cọc và ekip cho từng khách.</p>
     </div>
-    <button class="btn ghost" id="backupBtn" type="button">Sao lưu</button>
+    <div class="top-actions">
+      <button class="btn ghost" id="syncBtn" type="button">Đồng bộ</button>
+      <button class="btn ghost" id="backupBtn" type="button">Sao lưu</button>
+    </div>
   </header>
 
   <div class="totals" aria-live="polite">
@@ -271,6 +276,30 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
   </div>
 </div>
 
+<div class="scrim" id="sscrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <h2 id="sTitle">Đồng bộ giữa các máy</h2>
+    <div class="stack">
+      <p class="help" id="sInfo"></p>
+      <form id="sLoginForm" class="stack" novalidate hidden>
+        <div class="field"><label for="sEmail">Email đăng nhập</label><input id="sEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+        <div class="field"><label for="sPass">Mật khẩu</label><input id="sPass" type="password" autocomplete="current-password"></div>
+        <button class="btn primary" id="sLogin" type="submit">Đăng nhập</button>
+      </form>
+      <div id="sOn" class="stack" hidden>
+        <p class="help" id="sUser"></p>
+        <div class="actions">
+          <button class="btn primary" id="sNow" type="button">Đồng bộ ngay</button>
+          <button class="btn" id="sOut" type="button">Đăng xuất</button>
+        </div>
+        <p class="help">Đăng xuất chỉ ngắt đồng bộ, lịch trong máy vẫn còn nguyên.</p>
+      </div>
+      <p class="err" id="sErr" role="alert"></p>
+      <button class="btn" id="sClose" type="button">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <div class="scrim" id="dscrim" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <h2 id="dTitle"></h2>
@@ -287,5 +316,7 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
 <script src="lunar.js"></script>
 <script src="app.js"></script>
 <script src="calendar.js"></script>
+<script src="sync-config.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>

@@ -1,0 +1,73 @@
+HƯỚNG DẪN BẬT ĐỒNG BỘ GIỮA CÁC IPHONE (Firebase, miễn phí)
+==========================================================
+Làm 1 lần trên máy tính hoặc điện thoại. Mất khoảng 15 phút.
+Gói Spark của Firebase không cần thẻ. Với vài trăm lịch cưới thì thường dùng
+rất ít so với hạn mức miễn phí (con số cụ thể tôi chưa kiểm tra được, bạn xem
+trang giá của Firebase để chắc chắn).
+
+BƯỚC 1. Tạo dự án
+  - Vào console.firebase.google.com, đăng nhập Gmail.
+  - Bấm "Create a project", đặt tên (vd: so-viec-cuoi).
+  - Tắt Google Analytics, bấm Create.
+
+BƯỚC 2. Lấy 2 giá trị cấu hình
+  - Trong dự án bấm biểu tượng web </>, đặt tên bất kỳ, bấm Register app.
+  - Trong đoạn firebaseConfig hiện ra, chép lại 2 dòng: apiKey và projectId.
+  (2 giá trị này không phải mật khẩu.)
+
+BƯỚC 3. Bật đăng nhập bằng email
+  - Menu Build > Authentication > Get started.
+  - Chọn Email/Password, bật Enable, bấm Save.
+
+BƯỚC 4. Tạo tài khoản cho từng người dùng
+  - Authentication > Users > Add user.
+  - Nhập email + mật khẩu (email gì cũng được, không cần có thật).
+  - Tạo mỗi người 1 tài khoản (hoặc dùng chung 1 tài khoản cho mọi máy).
+  - Chép cột "User UID" của từng tài khoản.
+
+BƯỚC 5. Tạo cơ sở dữ liệu
+  - Build > Firestore Database > Create database.
+  - Chọn vị trí asia-southeast1 (Singapore), chế độ Production, bấm Create.
+
+BƯỚC 6. Đặt quyền (quan trọng, để người lạ không đọc được)
+  - Firestore > tab Rules, xoá hết, dán đoạn dưới, thay UID_1, UID_2
+    bằng UID thật ở Bước 4 (giữ dấu nháy đơn), bấm Publish:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /jobs/{jobId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid in ['UID_1', 'UID_2'];
+    }
+  }
+}
+
+BƯỚC 7. Điền cấu hình vào ứng dụng
+  - Trên GitHub, mở file sync-config.js, bấm biểu tượng cây bút để sửa:
+      apiKey: "dán apiKey vào đây",
+      projectId: "dán projectId vào đây"
+    rồi bấm Commit changes.
+  - Tải lên GitHub (Add file > Upload files) các file MỚI/ĐÃ SỬA trong bộ này:
+    index.html, app.js, sw.js, sync.js (calendar.js, lunar.js không đổi).
+    Chờ 1-2 phút để GitHub Pages cập nhật.
+
+BƯỚC 8. Đăng nhập trên từng iPhone
+  - Mở ứng dụng (đóng hẳn rồi mở lại 1-2 lần để nhận bản mới).
+  - Bấm nút "Đồng bộ" ở góc trên, nhập email + mật khẩu, bấm Đăng nhập.
+  - Máy đã có lịch sẽ đẩy lên, máy mới sẽ tự tải về.
+  - Từ đó app tự đồng bộ sau mỗi lần lưu, mỗi phút, và khi mở lại app.
+
+LƯU Ý
+  - Nếu 2 máy cùng sửa 1 lịch, lần lưu sau cùng sẽ được giữ.
+  - Xoá lịch trên 1 máy sẽ xoá trên mọi máy. Lịch hoàn thành quá 2 tháng
+    tự xoá ở tất cả các máy.
+  - Nếu cùng 1 khách đã nhập riêng trên 2 máy trước khi đồng bộ, sẽ có 2 bản
+    trùng, xoá 1 bản đi.
+  - Trước khi bật, nên bấm "Sao lưu" để lưu 1 bản dự phòng.
+  - Mất mạng vẫn dùng bình thường, có mạng lại sẽ tự đồng bộ.
+
+LỖI THƯỜNG GẶP
+  - "chưa được cấp quyền": UID chưa có trong Rules (Bước 6).
+  - "Chưa tạo Firestore Database": làm Bước 5.
+  - "apiKey bị sai": kiểm tra lại sync-config.js.

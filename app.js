@@ -12,7 +12,7 @@
 
   /* Đưa dữ liệu bản cũ (when, phone) về dạng mới (napTai, ngayCuoi, phoneBride, phoneGroom). */
   function migrate(x) {
-    if (x.when !== undefined || x.phone !== undefined || !x.id) needsSave = true;
+    if (x.when !== undefined || x.phone !== undefined || !x.id || x.updatedAt === undefined) needsSave = true;
     return {
       id: x.id ? String(x.id) : newId(),
       name: String(x.name || ""),
@@ -29,7 +29,8 @@
       deposit: Number(x.deposit) || 0,
       ekip: String(x.ekip || ""),
       notes: String(x.notes || ""),
-      createdAt: Number(x.createdAt) || Date.now()
+      createdAt: Number(x.createdAt) || Date.now(),
+      updatedAt: Number(x.updatedAt) || Number(x.createdAt) || Date.now()
     };
   }
 
@@ -45,6 +46,18 @@
     try { localStorage.setItem(KEY, JSON.stringify(jobs)); return true; }
     catch (e) { storageOk = false; showNote(); return false; }
   }
+
+  /* ---------- Ghi nhận lịch đã xóa (để đồng bộ việc xóa sang máy khác) ---------- */
+  var TKEY = "sovieccuoi.tomb.v1", tombs = {}, listeners = [];
+  function loadTombs() {
+    try {
+      var o = JSON.parse(localStorage.getItem(TKEY) || "{}");
+      tombs = (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+    } catch (e) { tombs = {}; }
+  }
+  function persistTombs() { try { localStorage.setItem(TKEY, JSON.stringify(tombs)); } catch (e) {} }
+  function tomb(id) { tombs[id] = Date.now(); persistTombs(); }
+  function changed() { listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
 
   /* ---------- Tiện ích ---------- */
   function digits(s) { return parseInt(String(s || "").replace(/\D/g, ""), 10) || 0; }
@@ -103,12 +116,14 @@
   }
 
   function purge() {
-    var keep = jobs.filter(function (j) { return !expired(j); });
-    var n = jobs.length - keep.length;
-    if (!n) return 0;
+    var keep = [], gone = [];
+    jobs.forEach(function (j) { (expired(j) ? gone : keep).push(j); });
+    if (!gone.length) return 0;
     var before = jobs; jobs = keep;
     if (!persist()) { jobs = before; return 0; }
-    return n;
+    gone.forEach(function (j) { tomb(j.id); });
+    changed();
+    return gone.length;
   }
 
   function showNote() {
@@ -275,7 +290,7 @@
       napTai: nap, ngayCuoi: cuoi, chupTiec: $("#fTiec").checked, takeCare: $("#fCare").checked,
       addrGroom: $("#fAddrGroom").value.trim(), addrBride: $("#fAddrBride").value.trim(),
       pkg: $("#fPkg").value.trim(), price: digits($("#fPrice").value), deposit: digits($("#fDeposit").value),
-      ekip: $("#fEkip").value.trim(), notes: $("#fNotes").value.trim()
+      ekip: $("#fEkip").value.trim(), notes: $("#fNotes").value.trim(), updatedAt: Date.now()
     };
     var before = jobs.slice();
     if (editingId) {
@@ -284,7 +299,7 @@
       data.id = newId(); data.createdAt = Date.now(); jobs.push(data);
     }
     if (!persist()) { jobs = before; $("#err").textContent = "Chưa lưu được. Điện thoại đang chặn lưu dữ liệu hoặc bộ nhớ đã đầy."; return; }
-    closeSheet(); render();
+    closeSheet(); render(); changed();
   });
 
   $("#delBtn").addEventListener("click", function () {
@@ -297,6 +312,7 @@
     var before = jobs.slice();
     jobs = jobs.filter(function (j) { return j.id !== editingId; });
     if (!persist()) { jobs = before; $("#err").textContent = "Chưa xóa được. Thử lại sau."; return; }
+    tomb(editingId); changed();
     closeSheet(); render();
   });
 
@@ -320,7 +336,8 @@
     try { parsed = JSON.parse($("#bText").value); } catch (e) { err.textContent = "Dữ liệu dán vào chưa đúng định dạng."; return; }
     var arr = Array.isArray(parsed) ? parsed : (parsed && parsed.jobs);
     if (!Array.isArray(arr)) { err.textContent = "Không tìm thấy danh sách lịch chụp trong dữ liệu này."; return; }
-    var clean = arr.filter(function (x) { return x && typeof x === "object"; }).map(migrate);
+    var clean = arr.filter(function (x) { return x && typeof x === "object"; }).map(migrate)
+      .map(function (j) { j.updatedAt = Date.now(); delete tombs[j.id]; return j; });
     var byId = {}; jobs.forEach(function (j) { byId[j.id] = j; });
     clean.forEach(function (j) { byId[j.id] = j; });
     var before = jobs.slice();
@@ -328,6 +345,7 @@
     var kept = merged.filter(function (j) { return !expired(j); });
     jobs = kept;
     if (!persist()) { jobs = before; err.textContent = "Chưa lưu được dữ liệu khôi phục."; return; }
+    persistTombs(); changed();
     var skipped = merged.length - kept.length;
     notice = skipped ? "Khôi phục xong. Bỏ qua " + skipped + " lịch đã hoàn thành quá " + KEEP_MONTHS + " tháng." : "";
     showNote();
@@ -360,11 +378,22 @@
     },
     el: el,
     money: money,
-    remaining: remaining
+    remaining: remaining,
+    /* Dành cho sync.js */
+    migrate: migrate,
+    state: function () { return { jobs: jobs, tombs: tombs }; },
+    onChange: function (f) { listeners.push(f); },
+    apply: function (list, t) {
+      jobs = list; tombs = t; persist(); persistTombs();
+      var n = purge();
+      if (n) { notice = "Đã tự xóa " + n + " lịch đã hoàn thành quá " + KEEP_MONTHS + " tháng."; showNote(); }
+      render();
+    }
   };
 
   /* ---------- Khởi động ---------- */
   load();
+  loadTombs();
   var removed = purge();
   if (removed) notice = "Đã tự xóa " + removed + " lịch đã hoàn thành quá " + KEEP_MONTHS + " tháng.";
   if (needsSave && storageOk) persist();

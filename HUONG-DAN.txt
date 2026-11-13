@@ -1,0 +1,60 @@
+SỔ VIỆC CƯỚI - HƯỚNG DẪN CÀI LÊN IPHONE
+
+Đây là ứng dụng web. Bạn đưa 6 file trong thư mục này lên một nơi lưu trữ miễn phí
+có địa chỉ https, rồi mở địa chỉ đó bằng Safari và thêm vào màn hình chính.
+
+Các file cần đưa lên (đặt cùng một thư mục, không đổi tên):
+  index.html, app.js, sw.js, lunar.js, calendar.js, manifest.webmanifest,
+  icon-180.png, icon-192.png, icon-512.png
+
+CÁCH 1: Netlify Drop (dễ nhất, nên làm trên máy tính)
+  1. Giải nén file zip, được thư mục "so-viec-cuoi".
+  2. Mở app.netlify.com/drop, đăng nhập (miễn phí).
+  3. Kéo cả thư mục vào khung "Drag and drop your site output folder here".
+  4. Chờ vài giây, Netlify cho bạn một địa chỉ dạng https://ten-ngau-nhien.netlify.app
+  5. Đổi tên địa chỉ trong phần Site configuration nếu muốn.
+
+CÁCH 2: GitHub Pages (miễn phí, làm được trên điện thoại nhưng nhiều bước hơn)
+  1. Tạo tài khoản tại github.com, bấm New repository, đặt tên, chọn Public.
+  2. Bấm "uploading an existing file", chọn đủ các file ở trên, bấm Commit changes.
+  3. Vào Settings > Pages > Source: Deploy from a branch > main > / (root) > Save.
+  4. Sau 1-2 phút, địa chỉ có dạng https://ten-ban.github.io/ten-repo/
+
+CÀI LÊN IPHONE
+  1. Mở địa chỉ vừa có bằng Safari (phải là Safari, không dùng Chrome).
+  2. Bấm nút Chia sẻ (hình ô vuông có mũi tên lên).
+  3. Kéo xuống, chọn "Thêm vào Màn hình chính" (Add to Home Screen), bấm Thêm.
+  4. Mở ứng dụng từ biểu tượng trên màn hình chính.
+
+CẬP NHẬT BẢN MỚI (khi đã có sẵn trang trên GitHub)
+  1. Vào kho trên GitHub, bấm Add file > Upload files.
+  2. Kéo vào các file thay đổi: index.html, app.js, calendar.js, sw.js
+     (file trùng tên sẽ được ghi đè). Có thể kéo cả 9 file như lần đầu cho chắc.
+  3. Bấm Commit changes, chờ 1-2 phút để GitHub Pages cập nhật.
+  4. Trên iPhone: đóng hẳn ứng dụng (vuốt lên khỏi màn hình đa nhiệm), mở lại một lần
+     khi có mạng, rồi đóng và mở lại lần nữa để nhận bản mới. Dữ liệu cũ vẫn còn.
+
+LỊCH ÂM DƯƠNG
+  Bấm tab "Lịch" ở đầu trang. Số lớn là ngày dương, số nhỏ là ngày âm (1/10 là
+  mùng 1 tháng 10, chữ n là tháng nhuận). Chấm là số hợp đồng trong ngày.
+  Bấm vào ngày để xem các hợp đồng của ngày đó, hoặc thêm lịch chụp mới.
+  Nút "Xem cả năm" hiện 12 tháng, ngày đã có hợp đồng được tô màu.
+
+HAI NGÀY LÀM VIỆC, LỊCH HOÀN THÀNH
+  - Mỗi khách có 2 ngày: Nạp Tài và Ngày Cưới (chọn ít nhất 1 ngày). Cả hai đều hiện
+    trong Lịch, chấm cam là Nạp Tài, chấm xanh là Ngày Cưới.
+  - Có 2 số điện thoại riêng (cô dâu, chú rể), 2 địa chỉ (nhà trai, nhà gái) và 2 ô tích
+    Chụp tiệc, Take care.
+  - Khi ngày làm việc cuối cùng đã qua, lịch tự chuyển sang tab "Đã hoàn thành".
+  - Lịch hoàn thành tự xóa sau 2 tháng tính từ ngày làm việc cuối. Việc xóa không hoàn
+    lại được, nên hãy bấm Sao lưu nếu cần giữ lâu hơn.
+  - Dữ liệu cũ tự chuyển sang dạng mới: ngày cũ thành Ngày Cưới, số điện thoại cũ thành
+    số cô dâu. Bạn kiểm tra lại số chú rể và Nạp Tài của các khách đã ghi.
+
+LƯU Ý QUAN TRỌNG
+  - Dữ liệu khách nằm trong điện thoại, không lên mạng. Bấm "Sao lưu" ở góc trên
+    bên phải để chép dữ liệu, dán vào Ghi chú hoặc gửi qua Zalo cho chính mình.
+  - Khi cập nhật mã, tải lại các file lên cùng chỗ rồi mở lại ứng dụng một lần
+    khi có mạng, rồi đóng hẳn và mở lại để nhận bản mới.
+  - Nếu xóa biểu tượng khỏi màn hình chính, dữ liệu trong ứng dụng đó có thể mất.
+    Hãy sao lưu trước.
