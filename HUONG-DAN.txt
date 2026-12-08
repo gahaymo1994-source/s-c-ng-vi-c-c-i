@@ -58,3 +58,24 @@ LƯU Ý QUAN TRỌNG
     khi có mạng, rồi đóng hẳn và mở lại để nhận bản mới.
   - Nếu xóa biểu tượng khỏi màn hình chính, dữ liệu trong ứng dụng đó có thể mất.
     Hãy sao lưu trước.
+
+
+QUÉT ẢNH ĐỂ TỰ ĐIỀN LỊCH (bản mới)
+----------------------------------
+Khi thêm lịch chụp, bấm "Chọn ảnh để quét" ở đầu form, chọn 1 hoặc nhiều ảnh
+(ảnh chụp màn hình tin nhắn Zalo/Messenger, phiếu hẹn, hợp đồng...).
+Ứng dụng đọc chữ trong ảnh và điền sẵn: tên khách, số cô dâu/chú rể, Nạp Tài,
+Ngày Cưới, gói chụp, giá, cọc, địa chỉ nhà trai/nhà gái, chụp tiệc, take care,
+ekip, yêu cầu riêng. Luôn kiểm tra lại trước khi bấm Lưu.
+  - Lần quét đầu tiên cần có mạng để tải bộ đọc chữ tiếng Việt (vài MB).
+  - Ảnh được xử lý ngay trong điện thoại, không gửi đi đâu.
+  - Ô bạn đã gõ tay sẽ không bị quét ghi đè.
+  - Chữ đọc được hiện trong mục "Chữ đọc được". Có thể sửa rồi bấm "Điền lại từ chữ này".
+  - Cách dự phòng, không cần mạng: mở ảnh trong Ảnh, giữ ngón tay vào chữ để sao chép
+    (Live Text của iPhone), rồi dán vào ô "Chữ đọc được" và bấm "Điền lại từ chữ này".
+  - Ngày không ghi năm thì lấy năm gần nhất sắp tới. Ngày ghi "âm lịch" hoặc "AL"
+    sẽ được đổi sang dương lịch, ứng dụng có báo.
+  - Ngày không ghi giờ sẽ để tạm 07:00.
+
+Cập nhật bản mới lên GitHub: tải lên index.html, app.js, sw.js, scan.js, scan-parse.js
+(giữ nguyên sync-config.js đã điền của bạn), rồi đóng hẳn và mở lại ứng dụng 2 lần.

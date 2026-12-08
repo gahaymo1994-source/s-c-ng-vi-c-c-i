@@ -1,5 +1,5 @@
-var CACHE = "so-viec-cuoi-v4";
-var FILES = ["./", "./index.html", "./app.js", "./lunar.js", "./calendar.js", "./sync.js", "./sync-config.js", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
+var CACHE = "so-viec-cuoi-v6";
+var FILES = ["./", "./index.html", "./app.js", "./lunar.js", "./calendar.js", "./zip.js", "./contract.js", "./hd-config.js", "./hd-shell.docx", "./hd-document.xml", "./scan-parse.js", "./scan.js", "./sync.js", "./sync-config.js", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

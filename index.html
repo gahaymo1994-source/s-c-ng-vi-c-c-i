@@ -131,6 +131,8 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
 .field textarea.short { min-height: 64px; }
 .top-actions { display: flex; gap: 8px; flex: none; }
 #sscrim { z-index: 22; }
+#hscrim { z-index: 21; }
+.card-foot { gap: 8px; flex-wrap: wrap; }
 .day-tag { align-self: flex-start; font-size: 0.78rem; font-weight: 700; color: var(--accent-fg); background: var(--accent); border-radius: 99px; padding: 2px 12px; margin-bottom: -6px; position: relative; z-index: 1; }
 .chip.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
 
@@ -224,6 +226,18 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <h2 id="sheetTitle">Thêm lịch chụp</h2>
     <form id="f" novalidate>
+      <div class="group" role="group" aria-labelledby="gScan">
+        <div class="group-title" id="gScan">Quét từ ảnh</div>
+        <p class="help">Chọn ảnh tin nhắn, phiếu hẹn hoặc hợp đồng. Ứng dụng đọc chữ trong ảnh rồi điền sẵn vào form bên dưới. Ảnh không bị gửi đi đâu.</p>
+        <button class="btn" id="scanBtn" type="button">Chọn ảnh để quét</button>
+        <input id="scanFile" type="file" accept="image/*" multiple hidden>
+        <p class="help" id="scanStatus" role="status"></p>
+        <details id="scanDet">
+          <summary class="help">Chữ đọc được (sửa rồi điền lại, hoặc dán chữ vào)</summary>
+          <div class="field" style="margin-top:8px"><textarea id="scanText" placeholder="Dán hoặc sửa chữ ở đây, ví dụ: Cô dâu: Lan 0912345678…"></textarea></div>
+          <button class="btn" id="scanApply" type="button" style="margin-top:8px">Điền lại từ chữ này</button>
+        </details>
+      </div>
       <div class="field"><label for="fName">Tên khách hàng</label><input id="fName" autocomplete="off" placeholder="Ví dụ: Minh Anh &amp; Quốc Huy"></div>
       <div class="group" role="group" aria-labelledby="gPhones">
         <div class="group-title" id="gPhones">Số điện thoại</div>
@@ -256,6 +270,74 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
         <button class="btn" id="cancelBtn" type="button">Đóng</button>
       </div>
       <button class="btn danger" id="delBtn" type="button" hidden>Xóa lịch này</button>
+    </form>
+  </div>
+</div>
+
+<div class="scrim" id="hscrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hTitle">
+    <h2 id="hTitle">Hợp đồng</h2>
+    <form id="hf" novalidate>
+      <p class="help">Thông tin đã có trong lịch được điền sẵn. Điền thêm những chỗ còn thiếu rồi bấm Tạo hợp đồng. File Word riêng cho khách này sẽ được tạo và lưu vào Google Drive của bạn.</p>
+      <div class="pair">
+        <div class="field"><label for="hNo">Số hợp đồng</label><input id="hNo" autocomplete="off"></div>
+        <div class="field"><label for="hDate">Ngày ký</label><input id="hDate" type="date"></div>
+      </div>
+      <div class="group" role="group" aria-labelledby="gHB">
+        <div class="group-title" id="gHB">Bên B – khách hàng</div>
+        <div class="field"><label for="hName">Tên cô dâu/chú rể hoặc người đại diện</label><input id="hName" autocomplete="off"></div>
+        <div class="field"><label for="hCccd">CMND/CCCD</label><input id="hCccd" inputmode="numeric" autocomplete="off"></div>
+        <div class="field"><label for="hAddr">Địa chỉ</label><textarea class="short" id="hAddr"></textarea></div>
+        <div class="field"><label for="hPhone">Điện thoại</label><input id="hPhone" type="tel" inputmode="tel" autocomplete="off"></div>
+      </div>
+      <div class="group" role="group" aria-labelledby="gHC">
+        <div class="group-title" id="gHC">Nội dung dịch vụ</div>
+        <div class="pair">
+          <div class="field"><label for="hNap">Ngày nạp tài</label><input id="hNap" autocomplete="off" placeholder="02/01/2027"></div>
+          <div class="field"><label for="hCuoi">Ngày thành hôn</label><input id="hCuoi" autocomplete="off" placeholder="03/01/2027"></div>
+        </div>
+        <div class="field"><label for="hGai">Địa chỉ nhà gái</label><textarea class="short" id="hGai"></textarea></div>
+        <div class="field"><label for="hTrai">Địa chỉ nhà trai</label><textarea class="short" id="hTrai"></textarea></div>
+        <div class="field"><label for="hLich">Lịch trình chi tiết (mỗi dòng một ý, để trống nếu không có)</label><textarea id="hLich" placeholder="Ngày nạp tài: nhà trai xuất phát lúc 5h, 8h có mặt nhà gái"></textarea></div>
+        <div class="field"><label for="hStaff">Số lượng nhân sự</label><input id="hStaff" autocomplete="off"></div>
+        <div class="field"><label for="hUuDai">Ưu đãi đi kèm (mỗi dòng một ý, để trống nếu không có)</label><textarea id="hUuDai" placeholder="Tặng kèm 2 quả pháo giấy loại mới"></textarea></div>
+        <div class="field"><label for="hVid">Thời lượng video (phút)</label><input id="hVid" autocomplete="off"></div>
+        <div class="field"><label for="hHauKy">Chỉnh sửa hậu kỳ (mỗi dòng một ý)</label><textarea id="hHauKy"></textarea></div>
+        <div class="pair">
+          <div class="field"><label for="hGiaoAnh">Ngày trả ảnh</label><input id="hGiaoAnh" autocomplete="off"></div>
+          <div class="field"><label for="hGiaoVideo">Ngày trả video</label><input id="hGiaoVideo" autocomplete="off"></div>
+        </div>
+      </div>
+      <div class="group" role="group" aria-labelledby="gHD">
+        <div class="group-title" id="gHD">Giá trị và thanh toán (₫)</div>
+        <div class="field"><label for="hTotal">Tổng giá trị hợp đồng</label><input id="hTotal" inputmode="numeric" autocomplete="off"></div>
+        <p class="help" id="hWords"></p>
+        <div class="pair">
+          <div class="field"><label for="hCpGoi">Chi phí gói chụp (nếu có)</label><input id="hCpGoi" inputmode="numeric" autocomplete="off"></div>
+          <div class="field"><label for="hCpDc">Chi phí di chuyển (nếu có)</label><input id="hCpDc" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="hL1">Lần 1 (ký hợp đồng)</label><input id="hL1" inputmode="numeric" autocomplete="off"></div>
+          <div class="field"><label for="hL2">Lần 2 (nhận sản phẩm)</label><input id="hL2" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="hBank">Thông tin chuyển khoản</label><textarea class="short" id="hBank"></textarea></div>
+      </div>
+      <details>
+        <summary class="help">Cài đặt lưu Google Drive</summary>
+        <div class="stack" style="margin-top:8px">
+          <div class="field"><label for="hUrl">Địa chỉ web app của script</label><input id="hUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div>
+          <div class="field"><label for="hKey">Mã bí mật</label><input id="hKey" autocomplete="off"></div>
+        </div>
+      </details>
+      <p class="help" id="hStatus" role="status"></p>
+      <div id="hOut" class="stack" hidden>
+        <a class="btn" id="hLink" href="#" target="_blank" rel="noopener" hidden>Mở file trên Google Drive</a>
+        <button class="btn" id="hShare" type="button">Lưu hoặc chia sẻ file Word</button>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="hMake" type="submit">Tạo hợp đồng</button>
+        <button class="btn" id="hClose" type="button">Đóng</button>
+      </div>
     </form>
   </div>
 </div>
@@ -316,6 +398,11 @@ form, .stack { display: flex; flex-direction: column; gap: 14px; }
 <script src="lunar.js"></script>
 <script src="app.js"></script>
 <script src="calendar.js"></script>
+<script src="zip.js"></script>
+<script src="hd-config.js"></script>
+<script src="contract.js"></script>
+<script src="scan-parse.js"></script>
+<script src="scan.js"></script>
 <script src="sync-config.js"></script>
 <script src="sync.js"></script>
 </body>

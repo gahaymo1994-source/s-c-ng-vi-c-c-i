@@ -1,0 +1,48 @@
+HỢP ĐỒNG WORD TỰ LƯU VÀO GOOGLE DRIVE
+=====================================
+Trong ứng dụng, mỗi lịch có nút "Hợp đồng". Bấm vào, thông tin đã có trong lịch
+được điền sẵn (tên, số điện thoại, ngày, địa chỉ, giá, cọc, còn lại, số tiền bằng chữ).
+Bạn nhập thêm CCCD, địa chỉ khách, địa điểm chụp... rồi bấm "Tạo hợp đồng".
+Ứng dụng tạo 1 file Word riêng cho khách (giữ nguyên mẫu hợp đồng Cream của bạn)
+và tự lưu vào Google Drive. Dữ liệu đã nhập được nhớ trong lịch và đồng bộ giữa các máy.
+
+PHẦN BẠN CHỈ LÀM MỘT LẦN: cài script lưu vào Drive (khoảng 10 phút, miễn phí)
+1. Mở script.google.com bằng tài khoản Google muốn lưu hợp đồng, bấm "Dự án mới".
+2. Xóa hết code có sẵn, dán toàn bộ file google-apps-script.js vào.
+3. Sửa dòng SECRET thành một chuỗi bí mật của bạn (vd: kh0ng-ai-bi3t-2026). Ghi nhớ chuỗi này.
+4. Bấm Lưu. Chọn hàm "folder_" ở ô chọn hàm rồi bấm Chạy. Google hỏi quyền truy cập
+   Drive: bấm Xem lại quyền > chọn tài khoản > Nâng cao > "Đi tới ... (không an toàn)" > Cho phép.
+   (Cảnh báo này bình thường vì script do chính bạn viết cho chính bạn dùng.)
+5. Bấm Triển khai > Tùy chọn triển khai mới > loại "Ứng dụng web":
+     Thực thi dưới tên: Tôi
+     Người có quyền truy cập: Bất kỳ ai
+   Bấm Triển khai, chép "URL ứng dụng web" (kết thúc bằng /exec).
+6. Trong ứng dụng, mở một lịch > Hợp đồng > mở mục "Cài đặt lưu Google Drive":
+   dán URL vào ô địa chỉ, nhập đúng chuỗi SECRET vào ô Mã bí mật. Làm trên từng điện thoại,
+   hoặc điền sẵn vào file hd-config.js (url, key) trên GitHub để mọi máy dùng chung.
+Hợp đồng lưu trong thư mục "Hợp đồng chụp ảnh" trên Drive của bạn.
+
+LƯU Ý
+  - Ai có cả URL và mã bí mật đều gửi được file vào Drive của bạn, nên đừng chia sẻ 2 thứ này.
+  - Nếu sửa code script sau này, phải Triển khai > Quản lý triển khai > Sửa > Phiên bản mới.
+  - Tạo lại hợp đồng cùng khách và cùng ngày cưới sẽ thay file cũ cùng tên.
+  - Tên file không dấu, ví dụ: HD - Minh Anh - 28-12-2026.docx.
+  - Không có mạng hoặc chưa cài script: file vẫn được tạo, dùng nút "Lưu hoặc chia sẻ file Word"
+    để lưu vào Files, gửi Zalo, in...
+  - Mục điều khoản trong hợp đồng giữ nguyên như mẫu. Riêng dòng thời lượng video đã bỏ phần
+    "(hoặc ......)" cho gọn. Muốn sửa mẫu, nhắn mình file Word mới.
+
+Cập nhật bản mới lên GitHub: tải lên index.html, app.js, sw.js, zip.js, contract.js, hd-config.js,
+hd-shell.docx, hd-document.xml (và scan.js, scan-parse.js nếu chưa tải). Giữ nguyên sync-config.js.
+Sau đó đóng hẳn và mở lại ứng dụng 2 lần.
+
+
+=== CẬP NHẬT (mẫu hợp đồng mới) ===
+- Form hợp đồng có thêm: Ngày nạp tài, Ngày thành hôn, Địa chỉ nhà gái/trai, Lịch trình chi tiết, Ưu đãi đi kèm,
+  Hậu kỳ (mỗi dòng 1 ý), Chi phí gói chụp, Chi phí di chuyển, Thông tin chuyển khoản.
+- Mục để trống (lịch trình, ưu đãi, chi phí gói/di chuyển, ngày nạp tài) sẽ tự biến mất khỏi hợp đồng.
+- Tên cô dâu/chú rể được điền vào ô ký tên cuối hợp đồng.
+- Toàn bộ chữ dùng MỘT font duy nhất của mẫu (Merriweather, tiêu đề Playfair Display).
+  Máy không có font này sẽ tự thay font khác khi mở bằng Word.
+- Khi cập nhật GitHub, tải lên: index.html, app.js, sw.js, zip.js, contract.js, hd-config.js,
+  hd-shell.docx, hd-document.xml (giữ nguyên sync-config.js). Mở app 2 lần để nhận bản mới.

@@ -29,6 +29,7 @@
       deposit: Number(x.deposit) || 0,
       ekip: String(x.ekip || ""),
       notes: String(x.notes || ""),
+      hd: x.hd && typeof x.hd === "object" ? x.hd : undefined,
       createdAt: Number(x.createdAt) || Date.now(),
       updatedAt: Number(x.updatedAt) || Number(x.createdAt) || Date.now()
     };
@@ -205,6 +206,11 @@
 
     var foot = el("div", "card-foot"), eb = el("button", "btn", "Sửa"); eb.type = "button";
     eb.addEventListener("click", function () { openSheet(j); });
+    if (window.SoHD) {
+      var hb = el("button", "btn", j.hd ? "Hợp đồng ✓" : "Hợp đồng"); hb.type = "button";
+      hb.addEventListener("click", function () { window.SoHD.open(j.id); });
+      foot.appendChild(hb);
+    }
     foot.appendChild(eb); c.appendChild(foot);
     return c;
   }
@@ -266,6 +272,7 @@
     $("#fEkip").value = j ? (j.ekip || "") : "";
     $("#fNotes").value = j ? (j.notes || "") : "";
     $("#err").textContent = "";
+    if (window.SoScan) window.SoScan.reset();
     $("#delBtn").hidden = !j; $("#delBtn").textContent = "Xóa lịch này";
     updateRemain();
     $("#scrim").hidden = false;
@@ -381,6 +388,14 @@
     remaining: remaining,
     /* Dành cho sync.js */
     migrate: migrate,
+    remain: function () { updateRemain(); },
+    render: function () { render(); },
+    patch: function (id, obj) {
+      var before = jobs.slice();
+      jobs = jobs.map(function (j) { return j.id === id ? Object.assign({}, j, obj, { updatedAt: Date.now() }) : j; });
+      if (!persist()) { jobs = before; return false; }
+      render(); changed(); return true;
+    },
     state: function () { return { jobs: jobs, tombs: tombs }; },
     onChange: function (f) { listeners.push(f); },
     apply: function (list, t) {
